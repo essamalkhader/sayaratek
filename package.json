@@ -1,0 +1,24 @@
+{
+  "name": "sayaratek",
+  "version": "1.0.0",
+  "description": "منصــــة خاصة لبيع السيارات",
+  "main": "index.js",
+  "scripts": {
+    "tw": "tailwindcss -i ./static/css/input.css -o ./static/css/output.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/essamalkhader/sayaratek.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/essamalkhader/sayaratek/issues"
+  },
+  "homepage": "https://github.com/essamalkhader/sayaratek#readme",
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}
