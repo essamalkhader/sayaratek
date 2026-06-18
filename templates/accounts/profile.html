@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}ملفي الشخصي — سيارة ماركت{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50 py-12 px-4">
+  <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-lg p-8">
+
+    <div class="text-center mb-8">
+      {% if user.avatar %}
+        <img src="{{ user.avatar.url }}" alt="صورة المستخدم" class="w-24 h-24 rounded-full mx-auto object-cover mb-4">
+      {% else %}
+        <div class="w-24 h-24 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-4">
+          <span class="text-3xl text-blue-600 font-bold">{{ user.username|first|upper }}</span>
+        </div>
+      {% endif %}
+      <h1 class="text-2xl font-bold text-gray-800">{{ user.username }}</h1>
+      {% if user.city %}
+        <p class="text-gray-500 mt-1">{{ user.get_city_display }}</p>
+      {% endif %}
+    </div>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="mb-4 p-3 rounded-lg bg-green-100 text-green-700">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-gray-700 mb-1">{{ field.label }}</label>
+          {% if field.field.widget.input_type == 'select' %}
+            <select name="{{ field.html_name }}" class="w-full border border-gray-300 rounded-lg px-4 py-2 text-right focus:outline-none focus:ring-2 focus:ring-blue-500">
+              {% for val, label in field.field.choices %}
+                <option value="{{ val }}" {% if field.value == val %}selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          {% elif field.field.widget.input_type == 'textarea' %}
+            <textarea name="{{ field.html_name }}" rows="3" class="w-full border border-gray-300 rounded-lg px-4 py-2 text-right focus:outline-none focus:ring-2 focus:ring-blue-500">{{ field.value|default:'' }}</textarea>
+          {% else %}
+            <input
+              type="{{ field.field.widget.input_type }}"
+              name="{{ field.html_name }}"
+              value="{{ field.value|default:'' }}"
+              class="w-full border border-gray-300 rounded-lg px-4 py-2 text-right focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+          {% endif %}
+          {% if field.errors %}
+            {% for error in field.errors %}
+              <p class="text-red-500 text-sm mt-1">{{ error }}</p>
+            {% endfor %}
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg mt-2 transition">
+        حفظ التغييرات
+      </button>
+    </form>
+
+  </div>
+</div>
+{% endblock %}
