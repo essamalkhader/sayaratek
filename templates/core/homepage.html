@@ -1,17 +1,141 @@
 {% extends 'base.html' %}
 
-{% block title %}سيارة ماركت — الرئيسية{% endblock %}
+{% block title %}سيارة ماركت — سوق السيارات اليمني{% endblock %}
 
 {% block content %}
-<div class="text-center py-20">
-    <h1 class="text-4xl font-bold text-gray-900 mb-4">
-        سوق السيارات اليمني
-    </h1>
-    <p class="text-xl text-gray-500 mb-10">
-        ابحث عن سيارتك المثالية أو أضف إعلانك مجاناً
-    </p>
-    <a href="/listings/" class="bg-blue-700 text-white px-10 py-4 rounded-xl text-lg hover:bg-blue-800 transition">
-        تصفح السيارات
-    </a>
+
+<!-- HERO -->
+<div style="position:relative;min-height:320px;overflow:hidden;border-bottom:1px solid #1e1e1c;">
+    <div style="position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=1400&q=80') center/cover no-repeat;"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(to left, rgba(17,17,16,0.1) 0%, rgba(17,17,16,0.7) 40%, rgba(17,17,16,0.97) 75%);"></div>
+    <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(to right,#1a3a6e,#c8a96e,#111110);"></div>
+    <div style="position:relative;padding:52px 24px 44px;">
+        <div style="font-size:10px;letter-spacing:2.5px;color:#c8a96e;font-weight:700;margin-bottom:14px;text-transform:uppercase;">السوق اليمني للسيارات</div>
+        <div style="font-size:42px;font-weight:900;line-height:1.05;letter-spacing:-1.5px;margin-bottom:12px;color:#f0ede8;">ابحث. قارن.<br><span class="gold">اشتري بثقة.</span></div>
+        <div style="font-size:13px;color:#666;font-weight:300;line-height:1.7;margin-bottom:28px;max-width:380px;">آلاف الإعلانات الحقيقية من بائعين موثوقين في جميع المدن اليمنية.</div>
+
+        <!-- SEARCH -->
+        <form method="get" action="/listings/" style="display:flex;background:#1a1a18;border:1px solid #2a2a28;border-radius:5px;overflow:hidden;max-width:540px;">
+            <input name="q" placeholder="الماركة، الموديل، أو الكلمة المفتاحية..." style="flex:1;background:none;border:none;outline:none;padding:13px 16px;font-size:13px;color:#f0ede8;font-family:'Tajawal',sans-serif;" />
+            <div style="width:1px;background:#2a2a28;margin:8px 0;"></div>
+            <select name="city" style="background:#1a1a18;border:none;outline:none;padding:13px 14px;font-size:12px;color:#666;font-family:'Tajawal',sans-serif;cursor:pointer;">
+                <option value="">كل المدن</option>
+                <option>صنعاء</option><option>عدن</option><option>تعز</option>
+                <option>الحديدة</option><option>إب</option><option>ذمار</option>
+                <option>المكلا</option><option>مأرب</option><option>عمران</option>
+            </select>
+            <div style="width:1px;background:#2a2a28;margin:8px 0;"></div>
+            <select name="fuel" style="background:#1a1a18;border:none;outline:none;padding:13px 14px;font-size:12px;color:#666;font-family:'Tajawal',sans-serif;cursor:pointer;">
+                <option value="">أي وقود</option>
+                <option value="petrol">بنزين</option>
+                <option value="diesel">ديزل</option>
+                <option value="hybrid">هجين</option>
+            </select>
+            <button type="submit" class="btn-gold" style="padding:0 24px;font-size:13px;border-radius:0;white-space:nowrap;">بحث</button>
+        </form>
+
+        <!-- STATS -->
+        <div style="display:flex;gap:0;margin-top:28px;">
+            <div style="padding-left:0;margin-left:0;">
+                <div style="font-size:22px;font-weight:700;color:#f0ede8;">٤٢١٨+</div>
+                <div style="font-size:10px;color:#555;margin-top:2px;">إعلان نشط</div>
+            </div>
+            <div style="padding-right:20px;margin-right:20px;border-right:1px solid #2a2a28;">
+                <div style="font-size:22px;font-weight:700;color:#f0ede8;">١٦</div>
+                <div style="font-size:10px;color:#555;margin-top:2px;">مدينة</div>
+            </div>
+            <div style="padding-right:20px;margin-right:20px;border-right:1px solid #2a2a28;">
+                <div style="font-size:22px;font-weight:700;color:#f0ede8;">٨٧٠+</div>
+                <div style="font-size:10px;color:#555;margin-top:2px;">بائع موثق</div>
+            </div>
+        </div>
+    </div>
 </div>
+
+<!-- LATEST LISTINGS -->
+<div style="padding:28px 24px 0;">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#666;">أحدث الإعلانات</div>
+        <a href="/listings/" style="font-size:12px;color:#c8a96e;text-decoration:none;">عرض الكل ←</a>
+    </div>
+
+    {% if latest_listings %}
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#1e1e1c;border:1px solid #1e1e1c;border-radius:6px;overflow:hidden;">
+        {% for listing in latest_listings %}
+        <a href="/listings/{{ listing.pk }}/" style="text-decoration:none;color:inherit;">
+        <div class="bg-card" style="cursor:pointer;">
+            <div style="height:130px;overflow:hidden;position:relative;background:#0e0e0c;">
+                {% with listing.images.first as img %}
+                {% if img %}
+                    <img src="{{ img.image.url }}" alt="{{ listing.make }} {{ listing.model }}" style="width:100%;height:100%;object-fit:cover;opacity:0.85;">
+                {% else %}
+                    <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#333;font-size:12px;">لا توجد صورة</div>
+                {% endif %}
+                {% endwith %}
+                <div style="position:absolute;top:8px;right:8px;font-size:10px;font-weight:700;color:#f0ede8;background:rgba(17,17,16,0.75);padding:3px 8px;border-radius:3px;">{{ listing.make }}</div>
+                <div style="position:absolute;bottom:8px;right:8px;font-size:10px;color:#c8a96e;background:rgba(17,17,16,0.8);padding:2px 8px;border-radius:3px;">📍 {{ listing.city }}</div>
+            </div>
+            <div style="padding:12px;">
+                <div style="font-size:14px;font-weight:700;color:#f0ede8;margin-bottom:3px;">{{ listing.make }} {{ listing.model }}</div>
+                <div style="font-size:11px;color:#555;margin-bottom:10px;">{{ listing.year }} · {{ listing.get_fuel_type_display }}</div>
+                <div style="font-size:15px;font-weight:700;color:#f0ede8;">{{ listing.price|floatformat:0 }} <span style="font-size:11px;color:#555;font-weight:400;">ريال</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid #1e1e1c;">
+                    <span style="font-size:11px;color:#555;">{{ listing.mileage|floatformat:0 }} كم</span>
+                    <span class="badge-blue">موثق ✓</span>
+                </div>
+            </div>
+        </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align:center;padding:48px;color:#444;font-size:13px;border:1px solid #1e1e1c;border-radius:6px;">
+        لا توجد إعلانات بعد — <a href="/listings/create/" style="color:#c8a96e;">أضف أول إعلان</a>
+    </div>
+    {% endif %}
+</div>
+
+<!-- FEATURED -->
+{% if featured_listing %}
+<div style="margin:20px 24px;background:#13130f;border:1px solid #2a2a28;border-radius:6px;overflow:hidden;display:flex;">
+    <div style="width:200px;flex-shrink:0;position:relative;overflow:hidden;">
+        {% with featured_listing.images.first as img %}
+        {% if img %}
+            <img src="{{ img.image.url }}" alt="{{ featured_listing.make }}" style="width:100%;height:100%;object-fit:cover;opacity:0.8;">
+        {% endif %}
+        {% endwith %}
+        <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(19,19,15,0) 50%,rgba(19,19,15,0.9) 100%);"></div>
+    </div>
+    <div style="padding:20px 24px;flex:1;">
+        <div style="font-size:10px;letter-spacing:1.5px;color:#1a5fa8;font-weight:700;text-transform:uppercase;margin-bottom:8px;">⬡ إعلان مميز</div>
+        <div style="font-size:22px;font-weight:900;letter-spacing:-0.5px;color:#f0ede8;margin-bottom:4px;">{{ featured_listing.make }} {{ featured_listing.model }}</div>
+        <div style="font-size:12px;color:#555;margin-bottom:14px;">{{ featured_listing.year }} · {{ featured_listing.get_fuel_type_display }} · {{ featured_listing.mileage|floatformat:0 }} كم · {{ featured_listing.city }}</div>
+        <div style="font-size:26px;font-weight:700;color:#c8a96e;">{{ featured_listing.price|floatformat:0 }} <small style="font-size:12px;color:#555;font-weight:400;">ريال يمني</small></div>
+        <a href="/listings/{{ featured_listing.pk }}/" class="btn-ghost-gold" style="display:inline-block;margin-top:14px;padding:9px 20px;border-radius:4px;font-size:12px;font-weight:700;text-decoration:none;">عرض التفاصيل ←</a>
+    </div>
+</div>
+{% endif %}
+
+<!-- CITIES -->
+<div style="padding:8px 24px 24px;">
+    <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#666;margin-bottom:14px;">تصفح حسب المدينة</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        {% for city_name in cities %}
+        <a href="/listings/?city={{ city_name }}" style="background:#141412;border:1px solid #1e1e1c;color:#555;font-size:12px;padding:6px 14px;border-radius:3px;text-decoration:none;font-family:'Tajawal',sans-serif;">{{ city_name }}</a>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- TICKER -->
+{% if latest_listings %}
+<div class="ticker-bar">
+    {% for listing in latest_listings %}
+    <div class="ticker-item">
+        <span>{{ listing.make }} {{ listing.model }} {{ listing.year }}</span>
+        <span class="ticker-val">{{ listing.price|floatformat:0 }} ريال</span>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
 {% endblock %}

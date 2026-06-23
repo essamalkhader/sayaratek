@@ -6,80 +6,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}سيارة ماركت{% endblock %}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/css/output.css">
     <style>
-        body { font-family: 'Tajawal', sans-serif; }
+        body { font-family: 'Tajawal', sans-serif; background: #111110; color: #f0ede8; }
+        .gold { color: #c8a96e; }
+        .bg-dark { background: #111110; }
+        .bg-card { background: #141412; }
+        .bg-card:hover { background: #191917; }
+        .border-subtle { border-color: #1e1e1c; }
+        .border-gold { border-color: #c8a96e; }
+        .text-muted { color: #666; }
+        .text-dim { color: #444; }
+        .btn-gold { background: #c8a96e; color: #111110; font-weight: 700; border: none; cursor: pointer; font-family: 'Tajawal', sans-serif; }
+        .btn-ghost-gold { background: transparent; border: 1px solid #2a2a28; color: #c8a96e; cursor: pointer; font-family: 'Tajawal', sans-serif; }
+        .badge-blue { font-size: 10px; color: #6a9fd8; background: #0e1520; padding: 2px 7px; border-radius: 3px; border: 1px solid #1a3a6e; font-weight: 700; }
+        .ticker-bar { background: #0d0d0b; border-top: 1px solid #1a1a18; padding: 9px 24px; display: flex; gap: 32px; overflow: hidden; }
+        .ticker-item { display: flex; gap: 8px; font-size: 11px; white-space: nowrap; color: #444; }
+        .ticker-val { color: #c8a96e; }
     </style>
+    {% block extra_css %}{% endblock %}
 </head>
-<body class="bg-gray-50 text-gray-900 min-h-screen">
+<body>
 
-    <nav class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
-            <div class="flex items-center gap-6 text-sm">
-                {% if user.is_authenticated %}
-                    <a href="/chat/inbox/" class="relative text-gray-600 hover:text-blue-700 transition">
-                        رسائل
-                        {% if unread_count > 0 %}
-                            <span class="absolute -top-2 -right-3 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-                                {{ unread_count }}
-                            </span>
-                        {% endif %}
-                    </a>
-                    <a href="/accounts/profile/" class="text-gray-600 hover:text-blue-700 transition">
-                        {{ user.username }}
-                    </a>
-                    <form method="post" action="/accounts/logout/" class="inline">
-                        {% csrf_token %}
-                        <button type="submit" class="text-gray-500 hover:text-red-600 transition">
-                            خروج
-                        </button>
-                    </form>
-                {% else %}
-                    <a href="/accounts/login/" class="text-gray-600 hover:text-blue-700 transition">
-                        تسجيل الدخول
-                    </a>
-                    <a href="/accounts/register/" class="text-gray-600 hover:text-blue-700 transition">
-                        إنشاء حساب
-                    </a>
+    <nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:1px solid #1e1e1c;background:#111110;position:sticky;top:0;z-index:50;">
+        <a href="/" style="font-size:17px;font-weight:700;color:#f0ede8;text-decoration:none;">سيارة<span class="gold">ماركت</span></a>
+        <div style="display:flex;gap:28px;font-size:13px;color:#666;">
+            <a href="/listings/" style="color:#666;text-decoration:none;">سيارات للبيع</a>
+            <a href="/listings/?sort=featured" style="color:#666;text-decoration:none;">المميزة</a>
+            <a href="#" style="color:#666;text-decoration:none;">تقييم سيارتك</a>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+            {% if user.is_authenticated %}
+                {% if unread_count > 0 %}
+                    <a href="/chat/inbox/" style="color:#c8a96e;font-size:13px;text-decoration:none;">رسائل ({{ unread_count }})</a>
                 {% endif %}
-            </div>
-            <div class="flex items-center gap-4">
-                {% if user.is_authenticated %}
-                    <a href="/listings/create/" class="bg-blue-700 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-800 transition">
-                        + أضف إعلان
-                    </a>
-                {% endif %}
-                <a href="/" class="text-xl font-bold text-blue-700">
-                    سيارة ماركت
-                </a>
-            </div>
+                <a href="/accounts/profile/" style="color:#888;font-size:13px;text-decoration:none;">{{ user.username }}</a>
+                <form method="post" action="/accounts/logout/" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" style="background:none;border:none;color:#666;font-size:12px;cursor:pointer;font-family:'Tajawal',sans-serif;">خروج</button>
+                </form>
+                <a href="/listings/create/" class="btn-gold" style="padding:8px 18px;border-radius:4px;font-size:12px;text-decoration:none;">+ أضف إعلانك</a>
+            {% else %}
+                <a href="/accounts/login/" style="color:#888;font-size:13px;text-decoration:none;">تسجيل الدخول</a>
+                <a href="/listings/create/" class="btn-gold" style="padding:8px 18px;border-radius:4px;font-size:12px;text-decoration:none;">+ أضف إعلانك</a>
+            {% endif %}
         </div>
     </nav>
 
     {% if messages %}
-        <div class="max-w-7xl mx-auto px-4 mt-4 space-y-2">
+        <div style="padding:12px 24px;">
             {% for message in messages %}
-                <div class="p-3 rounded-lg text-sm
-                    {% if message.tags == 'error' %}
-                        bg-red-100 text-red-700 border border-red-200
-                    {% else %}
-                        bg-green-100 text-green-700 border border-green-200
-                    {% endif %}">
+                <div style="padding:10px 16px;border-radius:4px;font-size:13px;margin-bottom:6px;
+                    {% if message.tags == 'error' %}background:#1a0a0a;border:1px solid #5a1a1a;color:#e88;
+                    {% else %}background:#0a1a0a;border:1px solid #1a4a1a;color:#8e8;{% endif %}">
                     {{ message }}
                 </div>
             {% endfor %}
         </div>
     {% endif %}
 
-    <main class="max-w-7xl mx-auto px-4 py-8">
-        {% block content %}{% endblock %}
-    </main>
+    {% block content %}{% endblock %}
 
-    <footer class="bg-white border-t border-gray-200 mt-16 py-8">
-        <div class="max-w-7xl mx-auto px-4 text-center text-gray-400 text-sm">
-            سيارة ماركت &copy; 2025 — سوق السيارات اليمني
-        </div>
+    <footer style="background:#0d0d0b;border-top:1px solid #1a1a18;padding:24px;text-align:center;font-size:12px;color:#444;margin-top:0;">
+        سيارة ماركت &copy; 2025 — سوق السيارات اليمني
     </footer>
 
     {% block scripts %}{% endblock %}
